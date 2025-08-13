@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiseNet (CollectiveRAG) 多模态 - 图像理解与创作</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .query-section {
+            margin-bottom: 30px;
+        }
+
+        .image-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .image-upload-area:hover {
+            border-color: #667eea;
+        }
+
+        .image-upload-area.dragover {
+            border-color: #667eea;
+            background: #f0f8ff;
+        }
+
+        .uploaded-image {
+            max-width: 300px;
+            max-height: 200px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .query-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .query-input:focus {
+            border-color: #4facfe;
+        }
+
+        .query-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .query-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .query-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-section {
+            margin-top: 30px;
+        }
+
+        .result-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .result-content {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+
+        .multimodal-badge {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        .vision-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .nav-links {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: background 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        #fileInput {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖼️ WiseNet (CollectiveRAG) 多模态</h1>
+            <p>图像理解与创作助手 - 支持LLaVA视觉模型</p>
+            <div class="nav-links">
+                <a href="/" class="nav-link">🏠 标准模式</a>
+                <a href="/multimodal" class="nav-link">🖼️ 多模态模式</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- 模式选择 -->
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="image_analysis">🔍 图像分析</button>
+                <button class="mode-btn" data-mode="image_generation">🎨 创作指导</button>
+                <button class="mode-btn" data-mode="text">💬 文本问答</button>
+            </div>
+
+            <!-- 查询区域 -->
+            <div class="query-section">
+                <!-- 图像上传区域 -->
+                <div class="image-upload-area" id="uploadArea">
+                    <div id="uploadContent">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">📸</div>
+                        <h3>点击或拖拽上传图像</h3>
+                        <p style="color: #666; margin-top: 10px;">支持 JPG, PNG, GIF 格式</p>
+                        <input type="file" id="fileInput" accept="image/*">
+                    </div>
+                    <div id="imagePreview" style="display: none;">
+                        <img id="previewImg" class="uploaded-image">
+                        <div>
+                            <button onclick="clearImage()"
+                                style="background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 5px; margin-top: 10px; cursor: pointer;">清除图像</button>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="text" id="queryInput" class="query-input" placeholder="描述你想了解的内容或想要创作的图像..." />
+
+                <button id="queryButton" class="query-button">
+                    🚀 开始分析
+                </button>
+            </div>
+
+            <!-- 结果区域 -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h3>📋 分析结果</h3>
+                <div id="resultsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'image_analysis';
+        let uploadedImageData = null;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('多模态页面加载完成');
+
+            // DOM元素
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const queryInput = document.getElementById('queryInput');
+            const queryButton = document.getElementById('queryButton');
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const modeButtons = document.querySelectorAll('.mode-btn');
+            const previewImg = document.getElementById('previewImg');
+            const uploadContent = document.getElementById('uploadContent');
+            const imagePreview = document.getElementById('imagePreview');
+
+            // 模式切换
+            modeButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    modeButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentMode = this.dataset.mode;
+                    updateUI();
+                });
+            });
+
+            function updateUI() {
+                const isImageMode = currentMode === 'image_analysis';
+                const isGenerationMode = currentMode === 'image_generation';
+
+                // 更新上传区域显示
+                uploadArea.style.display = (isImageMode) ? 'block' : 'none';
+
+                // 更新输入提示
+                if (isImageMode) {
+                    queryInput.placeholder = "描述你想了解的关于这张图片的信息...";
+                    queryButton.textContent = "🔍 开始分析";
+                } else if (isGenerationMode) {
+                    queryInput.placeholder = "描述你想要创作的图像，我会为你提供专业的创作指导...";
+                    queryButton.textContent = "🎨 获取创作指导";
+                } else {
+                    queryInput.placeholder = "输入你的问题...";
+                    queryButton.textContent = "💬 开始问答";
+                }
+            }
+
+            // 文件上传处理
+            uploadArea.addEventListener('click', () => fileInput.click());
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('drop', handleDrop);
+            fileInput.addEventListener('change', handleFileSelect);
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processFile(files[0]);
+                }
+            }
+
+            function handleFileSelect(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    processFile(file);
+                }
+            }
+
+            function processFile(file) {
+                if (!file.type.startsWith('image/')) {
+                    showError('请选择图像文件');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    uploadedImageData = e.target.result.split(',')[1]; // 获取base64数据
+                    previewImg.src = e.target.result;
+                    uploadContent.style.display = 'none';
+                    imagePreview.style.display = 'block';
+                    console.log('图像已上传');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            window.clearImage = function () {
+                uploadedImageData = null;
+                uploadContent.style.display = 'block';
+                imagePreview.style.display = 'none';
+                fileInput.value = '';
+            };
+
+            // 查询功能
+            queryButton.addEventListener('click', performQuery);
+            queryInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    performQuery();
+                }
+            });
+
+            async function performQuery() {
+                const query = queryInput.value.trim();
+
+                if (!query) {
+                    showError('请输入查询内容');
+                    return;
+                }
+
+                if (currentMode === 'image_analysis' && !uploadedImageData) {
+                    showError('图像分析模式需要上传图片');
+                    return;
+                }
+
+                queryButton.disabled = true;
+                const originalText = queryButton.textContent;
+                queryButton.textContent = '🔍 分析中...';
+
+                resultsContainer.innerHTML = '<div class="loading">正在处理中，请稍候...</div>';
+                resultsSection.style.display = 'block';
+
+                try {
+                    const requestData = {
+                        query: query,
+                        query_type: currentMode,
+                        image_data: uploadedImageData
+                    };
+
+                    const response = await fetch('/api/multimodal_query', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(requestData)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const data = await response.json();
+                    console.log('响应数据:', data);
+
+                    if (data.success && data.data) {
+                        displayResults(data.data);
+                    } else {
+                        showError('查询失败：' + (data.detail || '未知错误'));
+                    }
+
+                } catch (error) {
+                    console.error('查询错误:', error);
+                    showError('网络错误：' + error.message);
+                } finally {
+                    queryButton.disabled = false;
+                    queryButton.textContent = originalText;
+                }
+            }
+
+            function displayResults(results) {
+                if (!results || results.length === 0) {
+                    resultsContainer.innerHTML = '<div class="loading">未找到相关结果</div>';
+                    return;
+                }
+
+                resultsContainer.innerHTML = '';
+
+                results.forEach((result, index) => {
+                    const resultElement = document.createElement('div');
+                    resultElement.className = 'result-item';
+
+                    const isMultimodal = result.supports_vision;
+                    const generationTime = result.generation_time ? ` (${result.generation_time.toFixed(2)}s)` : '';
+
+                    resultElement.innerHTML = `
+                        <div class="result-title">
+                            ${isMultimodal ? '<span class="multimodal-badge">多模态</span>' : ''}
+                            ${result.supports_vision ? '<span class="vision-badge">视觉AI</span>' : ''}
+                            ${escapeHtml(result.title)}
+                        </div>
+                        <div class="result-content">${escapeHtml(result.content)}</div>
+                        <div style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+                            🤖 ${escapeHtml(result.source_node_name)} | 
+                            📊 模型: ${escapeHtml(result.ollama_model)} | 
+                            ⏱️ 生成时间: ${generationTime} |
+                            🎯 查询类型: ${escapeHtml(result.query_type)}
+                        </div>
+                    `;
+                    resultsContainer.appendChild(resultElement);
+                });
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function showError(message) {
+                resultsContainer.innerHTML = `<div class="error">${escapeHtml(message)}</div>`;
+                resultsSection.style.display = 'block';
+            }
+
+            // 初始化UI
+            updateUI();
+        });
+    </script>
+</body>
+
+</html>

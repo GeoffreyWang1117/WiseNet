@@ -1,0 +1,38 @@
+# WiseNet (CollectiveRAG) GPU优化版依赖
+# 专为高端硬件（双RTX 3090）优化
+
+# 核心框架
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+pydantic>=2.4.0
+
+# GPU加速AI组件  
+sentence-transformers>=2.2.2
+transformers>=4.35.0
+torch>=2.1.0         # PyTorch GPU版本
+torchvision>=0.16.0  # 配套的torchvision
+faiss-gpu>=1.7.4     # GPU版本FAISS，利用双3090算力
+
+# 数据处理（优化版本）
+numpy>=1.24.0
+pandas>=2.1.0
+scipy>=1.11.0        # 科学计算加速
+
+# Web和网络
+httpx>=0.25.0
+jinja2>=3.1.0
+python-multipart>=0.0.6
+
+# 工具库
+python-dotenv>=1.0.0
+structlog>=23.1.0
+
+# GPU监控和优化（可选）
+gpustat>=1.1.1       # GPU使用监控
+psutil>=5.9.0        # 系统资源监控
+
+# 开发工具
+pytest>=7.4.0
+black>=23.9.0
+isort>=5.12.0
+aiohttp>=3.8.0       # 异步HTTP客户端（用于demo.py）

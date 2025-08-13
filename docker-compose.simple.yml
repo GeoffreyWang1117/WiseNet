@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # WiseNet (CollectiveRAG) 主服务
+  wisenet:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: wisenet-app
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=info
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    networks:
+      - wisenet-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Ollama LLM 服务 (可选)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: wisenet-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - wisenet-network
+    restart: unless-stopped
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+
+volumes:
+  ollama_data:
+    driver: local
+  
+networks:
+  wisenet-network:
+    driver: bridge
+    name: wisenet-network

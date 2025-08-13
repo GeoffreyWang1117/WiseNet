@@ -1,0 +1,23 @@
+# 简化依赖，专注核心功能
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+# sqlite3 是Python内置模块，无需安装
+sentence-transformers>=2.2.2
+faiss-cpu>=1.7.4  # 如果要用GPU版本可换成faiss-gpu
+numpy>=1.24.0
+pandas>=2.1.0
+transformers>=4.35.0
+torch>=2.1.0
+pydantic>=2.4.0
+python-multipart>=0.0.6
+httpx>=0.25.0
+jinja2>=3.1.0  # 为简单的Web界面
+python-dotenv>=1.0.0
+structlog>=23.1.0
+# 外部API和加密支持
+cryptography>=41.0.0
+
+# 开发工具（可选）
+pytest>=7.4.0
+black>=23.9.0
+isort>=5.12.0

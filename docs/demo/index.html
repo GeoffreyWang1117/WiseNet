@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiseNet - 智能分布式问答系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/prismjs@1.24.1/themes/prism.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .feature-card {
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .architecture-img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .code-demo {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .stats-counter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        .roadmap-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #007bff;
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #007bff;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                🧠 WiseNet
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">功能特点</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#architecture">系统架构</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#demo">在线演示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#roadmap">发展路线</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://github.com/GeoffreyWang1117/WiseNet" target="_blank">
+                            📂 GitHub
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero-section text-center" style="margin-top: 56px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-4 fw-bold mb-4">WiseNet</h1>
+                    <p class="lead mb-4">智能分布式问答系统</p>
+                    <p class="mb-5">集成本地知识库、Ollama模型和外部API的多模态智能查询平台</p>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="#demo" class="btn btn-light btn-lg px-4">🚀 在线演示</a>
+                        <a href="https://github.com/GeoffreyWang1117/WiseNet" class="btn btn-outline-light btn-lg px-4"
+                            target="_blank">
+                            📖 查看文档
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 统计数据 -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="stats-counter">3</div>
+                    <div class="text-muted">本地知识库</div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-counter">5</div>
+                    <div class="text-muted">Ollama模型</div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-counter">5</div>
+                    <div class="text-muted">外部API服务商</div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-counter">100%</div>
+                    <div class="text-muted">开源免费</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特点 -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="display-5 fw-bold">🎯 核心功能</h2>
+                    <p class="lead text-muted">多源知识整合，智能查询路由，安全密钥管理</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">📚</div>
+                            <h5>本地知识库</h5>
+                            <p class="text-muted">支持自定义知识条目存储和相似度搜索，专业领域分工</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">🤖</div>
+                            <h5>Ollama集成</h5>
+                            <p class="text-muted">本地大模型推理，支持Llama3、Gemma2、LLaVA多模态等</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">🌐</div>
+                            <h5>外部API</h5>
+                            <p class="text-muted">集成OpenAI、Anthropic、Google Gemini等主流AI服务</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">🎯</div>
+                            <h5>智能路由</h5>
+                            <p class="text-muted">基于相关度和信誉的智能节点选择，支持用户偏好</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">🔐</div>
+                            <h5>安全管理</h5>
+                            <p class="text-muted">AES-256加密存储API密钥，支持密钥轮换和权限控制</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">🐳</div>
+                            <h5>Docker部署</h5>
+                            <p class="text-muted">一键容器化部署，支持Docker Compose编排</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 系统架构 -->
+    <section id="architecture" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="display-5 fw-bold">🏗️ 系统架构</h2>
+                    <p class="lead text-muted">模块化设计，高度可扩展的分布式架构</p>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="code-demo">
+                        <h6 class="fw-bold">技术栈</h6>
+                        <div class="mb-3">
+                            <span class="tech-badge">FastAPI</span>
+                            <span class="tech-badge">Python 3.12</span>
+                            <span class="tech-badge">Docker</span>
+                            <span class="tech-badge">Ollama</span>
+                            <span class="tech-badge">Bootstrap 5</span>
+                        </div>
+                        <h6 class="fw-bold">核心组件</h6>
+                        <ul class="list-unstyled">
+                            <li>📚 本地知识库节点</li>
+                            <li>🤖 Ollama模型节点</li>
+                            <li>🌐 外部API节点</li>
+                            <li>🔐 密钥管理系统</li>
+                            <li>🎯 智能路由引擎</li>
+                            <li>🌐 Web管理界面</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <pre class="bg-dark text-light p-3 rounded"><code>WiseNet
+├── 📚 Knowledge Base
+│   ├── 通用知识助手
+│   ├── 技术专家
+│   └── 学术研究助手
+├── 🤖 Ollama Models  
+│   ├── Llama3
+│   ├── Gemma2
+│   └── LLaVA (多模态)
+├── 🌐 External APIs
+│   ├── OpenAI GPT
+│   ├── Anthropic Claude
+│   ├── Google Gemini
+│   ├── DeepSeek
+│   └── 智谱AI
+└── 🔧 Management
+    ├── 智能路由
+    ├── 密钥管理
+    └── Web界面</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在线演示 -->
+    <section id="demo" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="display-5 fw-bold">🚀 快速开始</h2>
+                    <p class="lead text-muted">几分钟内搭建你的智能问答系统</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>📦 Docker 部署</h5>
+                    <pre class="bg-dark text-light p-3 rounded"><code># 克隆项目
+git clone https://github.com/GeoffreyWang1117/WiseNet.git
+cd WiseNet
+
+# 一键启动
+./docker-deploy.sh
+
+# 访问服务
+# 主页: http://localhost:8000
+# API配置: http://localhost:8000/api-config</code></pre>
+                </div>
+                <div class="col-md-6">
+                    <h5>🏃‍♂️ 本地运行</h5>
+                    <pre class="bg-dark text-light p-3 rounded"><code># 克隆项目
+git clone https://github.com/GeoffreyWang1117/WiseNet.git
+cd WiseNet
+
+# 快速启动
+./start.sh
+
+# 或手动启动
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main_simple:app --reload</code></pre>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <h6 class="fw-bold">💡 使用提示</h6>
+                        <ul class="mb-0">
+                            <li>📝 访问主页进行智能查询</li>
+                            <li>⚙️ 在API配置页面管理外部服务密钥</li>
+                            <li>🤖 安装Ollama后自动检测本地模型</li>
+                            <li>🔗 支持OpenAI、Claude、Gemini等外部API</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API 展示 -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="display-5 fw-bold">🔌 API 接口</h2>
+                    <p class="lead text-muted">RESTful API，轻松集成到你的应用</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>智能查询</h6>
+                    <pre class="bg-dark text-light p-3 rounded"><code>POST /api/query
+{
+  "query": "什么是人工智能？",
+  "prefer_external_api": true,
+  "max_results": 5
+}</code></pre>
+                    <h6 class="mt-3">节点管理</h6>
+                    <pre class="bg-dark text-light p-3 rounded"><code>GET /api/nodes
+GET /api/status
+GET /api/keys/providers</code></pre>
+                </div>
+                <div class="col-md-6">
+                    <h6>响应示例</h6>
+                    <pre class="bg-dark text-light p-3 rounded"><code>{
+  "success": true,
+  "data": {
+    "query": "什么是人工智能？",
+    "results": [
+      {
+        "title": "AI定义",
+        "content": "人工智能...",
+        "provider": "google",
+        "model": "gemini-pro"
+      }
+    ],
+    "response_time_ms": 1200
+  }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发展路线 -->
+    <section id="roadmap" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="display-5 fw-bold">🎯 发展路线</h2>
+                    <p class="lead text-muted">持续迭代，不断完善</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="roadmap-timeline">
+                        <div class="roadmap-item">
+                            <h6 class="fw-bold text-success">v0.1 基础版 ✅</h6>
+                            <ul class="text-muted">
+                                <li>多源知识整合</li>
+                                <li>智能查询路由</li>
+                                <li>Docker部署</li>
+                                <li>基础安全机制</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-item">
+                            <h6 class="fw-bold text-primary">v0.2 增强版 🔄</h6>
+                            <ul class="text-muted">
+                                <li>查询缓存系统</li>
+                                <li>上下文记忆</li>
+                                <li>性能监控</li>
+                                <li>用户管理</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="roadmap-timeline">
+                        <div class="roadmap-item">
+                            <h6 class="fw-bold text-info">v0.3 智能版 📋</h6>
+                            <ul class="text-muted">
+                                <li>个性化推荐</li>
+                                <li>自动摘要</li>
+                                <li>多轮对话</li>
+                                <li>A/B测试</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-item">
+                            <h6 class="fw-bold text-warning">v1.0 企业版 🎯</h6>
+                            <ul class="text-muted">
+                                <li>分布式集群</li>
+                                <li>插件生态</li>
+                                <li>企业级安全</li>
+                                <li>商业化准备</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>🧠 WiseNet</h6>
+                    <p class="text-muted">智能分布式问答系统</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="https://github.com/GeoffreyWang1117/WiseNet" class="text-light text-decoration-none">
+                            📂 GitHub
+                        </a>
+                        <a href="https://github.com/GeoffreyWang1117/WiseNet/blob/main/SYSTEM_OVERVIEW.md"
+                            class="text-light text-decoration-none">
+                            📖 文档
+                        </a>
+                        <a href="https://github.com/GeoffreyWang1117/WiseNet/issues"
+                            class="text-light text-decoration-none">
+                            🐛 反馈
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p class="mb-0 text-muted">© 2025 WiseNet. MIT License. Made with ❤️ by AI</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.24.1/components/prism-core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 数字动画
+        function animateNumbers() {
+            const counters = document.querySelectorAll('.stats-counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                if (target <= 100 && target > 0) {
+                    let current = 0;
+                    const increment = target / 50;
+                    const updateCounter = () => {
+                        if (current < target) {
+                            current += increment;
+                            counter.textContent = Math.ceil(current);
+                            setTimeout(updateCounter, 20);
+                        } else {
+                            counter.textContent = target + (target === 100 ? '%' : '');
+                        }
+                    };
+                    updateCounter();
+                }
+            });
+        }
+
+        // 滚动到统计区域时触发动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.disconnect();
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.stats-counter').parentElement.parentElement.parentElement;
+        observer.observe(statsSection);
+    </script>
+</body>
+
+</html>
